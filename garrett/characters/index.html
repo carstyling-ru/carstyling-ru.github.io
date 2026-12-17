@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>Персонажи · Sweet Silver Blues</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191b1a;color:#f5eede;--gold:#dcbb84;--edge:#45443e;font:15px/1.5 system-ui,sans-serif}
+main{width:min(94%,1660px);margin:auto;padding:3vh 0 2vh}
+header,nav,footer,.line,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer,.number,.role,.line a{font:500 11px/1.6 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+header{padding-bottom:16px;border-bottom:1px solid var(--edge);color:var(--gold)}header span+span,footer,.role{color:#bab9b0}
+h1,h2,h3{font:normal clamp(38px,4.4vw,70px)/1.08 Georgia,serif;letter-spacing:-.03em;margin:0}
+nav{margin:3.3vh 0}button,a{color:inherit;cursor:pointer;font:inherit}button{border:none;background:none;padding:0}a{text-underline-offset:4px}a:hover,.number{color:var(--gold)}
+.switch{display:inline-flex;border:1px solid #625d50;border-radius:4px;overflow:hidden}
+.switch button,.close{padding:9px 16px;font-size:14px}.switch button+button{border-left:1px solid #625d50}
+button:hover,.close:hover{background:#373933}button[aria-pressed=true]{color:#21211c;background:#e1c59a}
+button:focus-visible,a:focus-visible{outline:3px solid #df935c;outline-offset:-3px}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,32px)}
+.art{display:block;width:100%;position:relative;background:#d6d3ce;overflow:hidden;border-radius:3px}
+.art img{display:block;width:100%;aspect-ratio:1;object-fit:contain;max-height:65vh}
+.single img{height:min(62vh,48vw);aspect-ratio:auto}
+.art::after{content:'⤢';position:absolute;bottom:10px;right:10px;display:grid;place-items:center;width:30px;height:30px;color:white;background:#171c1ac9;border-radius:50%;font:21px Georgia;opacity:0}
+.art:hover::after,.art:focus-visible::after{opacity:1}
+h2,h3{font-size:clamp(26px,2.1vw,36px)}.line{margin:20px 0 6px;justify-content:flex-start;gap:12px}.line a{margin-left:auto;color:var(--gold)}
+.role{letter-spacing:.06em}footer{margin-top:4vh;padding-top:16px;border-top:1px solid var(--edge);text-transform:none;letter-spacing:.03em;font-size:12px}
+dialog{background:#191b1a;color:inherit;padding:15px;border:1px solid var(--edge);width:fit-content;max-width:98vw;max-height:98dvh;margin:auto}
+dialog::backdrop{background:#080b0bed}dialog img{display:block;max-height:calc(98dvh - 155px);max-width:calc(98vw - 34px);margin:auto}
+.tools{margin-bottom:12px}.tools:last-child{margin:12px 0 0}.tools a{font-size:13px;color:var(--gold)}.close{font-size:24px;padding:0 10px}
+@media(max-width:800px){main{width:91%}section{grid-template-columns:1fr;gap:32px}header{gap:4px}nav{margin:22px 0}h1{font-size:40px}.line{margin-top:14px}.single img{height:68dvh}.switch button{padding:8px 12px}.role{font-size:10px}footer{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Глен Кук　/　Гаррет, частный сыщик</span><span>Книга 01　·　Sweet Silver Blues</span></header>
+<nav aria-label="Просмотр галереи"><h1>Персонажи</h1></nav>
+<section aria-label="Листы персонажей"></section>
+<footer><span>Концепт-арт персонажей</span><span>Нажмите на рисунок, чтобы рассмотреть детали.</span></footer>
+</main>
+<dialog aria-labelledby="name">
+<div class="tools"><h3 id="name"></h3><button class="close" aria-label="Закрыть">×</button></div>
+<img id="detail" alt="">
+<div class="tools"><a id="open" target="_blank" rel="noopener">Открыть PNG ↗</a></div>
+</dialog>
+<script>
+const people=[
+ ['garrett','Гаррет','Частный сыщик · Бывший морпех'],
+ ['morley','Морли Дотс','Полуэльф · Хозяин таверны'],
+ ['tinnie','Тинни Тейт','Кузина Денни · Семья Тейтов'],
+ ['willard','Уиллард Тейт','Мастер-сапожник · Отец Денни'],
+ ['kayean','Кейен Кронк','Наследница Денни · Первая любовь Гаррета'],
+ ['tharpe','Плоскомордый Тарп','Наёмный кулачный боец'],
+ ['rose','Роза Тейт','Сестра Денни · Семья Тейтов'],
+ ['dojango','Дожанго Роуз','Спутник Морли · Следопыт'],
+ ['rhyne','Отец Райн','Священник · Духовник семьи Кронк']
+];
+const grid=document.querySelector('section'),dlg=document.querySelector('dialog'),detail=document.querySelector('#detail');
+people.forEach(([id,name,role],i)=>{
+ const card=document.createElement('article');
+ card.innerHTML='<button class="art"><img alt=""></button><div class="line"><span class="number">0'+(i+1)+'</span><h2>'+name+'</h2><a target="_blank" rel="noopener">PNG ↗</a></div><div class="role">'+role+'</div>';
+ const img=card.querySelector('img'),link=card.querySelector('a');
+ img.src=link.href=id+'.png';img.alt=name+' · анфас и профиль';
+ link.setAttribute('aria-label','Открыть PNG · '+img.alt);
+ card.querySelector('button').onclick=()=>{document.querySelector('#name').textContent=name;detail.src=id+'.png';detail.alt=img.alt;document.querySelector('#open').href=id+'.png';dlg.showModal()};
+ grid.append(card);
+});
+dlg.querySelector('.close').onclick=()=>dlg.close();
+dlg.onclick=event=>{if(event.target===dlg)dlg.close()};
+</script>
+</body></html>
